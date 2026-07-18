@@ -1,35 +1,38 @@
 # Patika Store Stock System
 
-This project is a simple console-based inventory management system for a store, specifically designed as an assignment project. It manages two types of products: notebooks and phones. The system allows the user to add, delete, and list products, as well as view available brands.
+> **Status:** completed Java learning project. This is an in-memory console inventory exercise, not a production stock system or maintained package.
 
-## Functionality
+The application manages sample notebooks and phones, lets the user add or remove products, prints formatted inventory tables, and lists a fixed alphabetical brand catalog.
 
-### Main Menu
+## What it demonstrates
 
-Upon running the application, the main menu provides the following options:
+- A shared `Product` base type with `Notebook` and `Phone` specializations.
+- Brand objects referenced by products.
+- In-memory collection creation, addition, deletion, and traversal.
+- Console menus and formatted tabular output.
+- Product-specific attributes including storage, RAM, display, battery, and color.
 
-1. **Notebooks**: Manage notebook inventory.
-2. **Phones**: Manage phone inventory.
-3. **List all brands**: Display all available brands.
-4. **Exit**: Exit the application.
+## Run it
 
-### Notebook and Phone Operations
+Requires a JDK:
 
-Both notebooks and phones have similar management options:
+```bash
+mkdir -p out
+find src -name '*.java' -print0 | xargs -0 javac -d out
+java -cp out Main
+```
 
-1. **Add**: Add a new product to the inventory.
-2. **Delete**: Remove a product from the inventory.
-3. **List all**: Display all products of the selected type.
-4. **Exit**: Return to the main menu.
+The application seeds fictional sample inventory on every run. Changes exist only for the lifetime of that process; there is no database or persistence layer.
 
-### Adding a Product
+## Structure
 
-When adding a product, the user is prompted to enter details such as ID, price, discount rate, stock amount, name, brand ID, storage, screen size, and RAM. For phones, additional information like battery capacity and color is required.
+```text
+src/Main.java              entry point
+src/Store.java             menus, seeded inventory, and operations
+src/product/Product.java   shared product model
+src/product/Notebook.java  notebook-specific fields and formatting
+src/product/Phone.java     phone-specific fields and formatting
+src/product/Brand.java     brand identity
+```
 
-### Deleting a Product
-
-When deleting a product, the user is prompted to enter the ID of the product to be removed. The system will display a message confirming the removal.
-
-### Listing Products and Brands
-
-The system displays all products of the selected type (notebooks or phones) and all available brands.
+The repository intentionally has no deployment, release stream, or package publication. Its portfolio value is the small runnable object-model and collection exercise; later Java repositories demonstrate persistence, APIs, testing, and CI.
